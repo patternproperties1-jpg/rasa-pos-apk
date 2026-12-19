@@ -13,6 +13,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Fix misplaced file paths
+        run: |
+          mkdir -p app/src/main/java/com/dgain360/rasapos
+          if [ -f "app/app/src/main/AndroidManifest.xml" ]; then
+            mv "app/app/src/main/AndroidManifest.xml" "app/src/main/AndroidManifest.xml"
+          fi
+          if [ -f "app/app/src/main/app/src/main/java/com/dgain360/rasapos/MainActivity.kt" ]; then
+            mv "app/app/src/main/app/src/main/java/com/dgain360/rasapos/MainActivity.kt" "app/src/main/java/com/dgain360/rasapos/MainActivity.kt"
+          fi
+          rm -rf app/app
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
